@@ -208,6 +208,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .nego{min-height:56px;padding:0 30px;font-size:16px;color:#1a0d04!important}
 .note{padding:24px 28px;border-radius:18px;background:var(--s1);box-shadow:0 0 0 1px var(--line2)}
 .note span{font-size:16px}
+.igb{position:absolute;left:10px;top:10px;z-index:2;font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;color:#fff;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}
+.isig .th{background:linear-gradient(160deg,#3a1d12,#120b08)}
 </style>
 </head>
 <body>
@@ -238,18 +240,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <button data-f="exp">Explainers</button>
     <button data-f="short">Reels</button>
     <button data-f="long">Long-form</button>
-    <button data-f="ig">Instagram</button>
   </div>
   <div class="grid" id="g-short"></div>
   <div class="grid long" id="g-long"></div>
-  <div class="igwrap rv">
-    <div class="ighead"><h3>On <em>Instagram</em></h3><a class="btn o sm mag" href="https://www.instagram.com/framesbyniteshh/" target="_blank" rel="noopener"><span>@framesbyniteshh</span></a></div>
-    <div class="ig">
-      <iframe src="https://www.instagram.com/reel/DgH_n-4BDLi/embed" loading="lazy" allowtransparency="true" scrolling="no" title="Instagram reel 1"></iframe>
-      <iframe src="https://www.instagram.com/reel/Df-EG-ShPG8/embed" loading="lazy" allowtransparency="true" scrolling="no" title="Instagram reel 2"></iframe>
-      <iframe src="https://www.instagram.com/reel/Df7fgRUyNGe/embed" loading="lazy" allowtransparency="true" scrolling="no" title="Instagram reel 3"></iframe>
-    </div>
-  </div>
 </div></section>
 <section class="sec" id="ai" style="padding-top:40px"><div class="wrap">
   <div class="ai rv">
@@ -322,6 +315,7 @@ const V=[
   {id:"S1gMK6S23no",t:"Why Sri Lanka said no to the bridge",c:"exp"},
   {id:"YBxybxWCTUk",t:"Explainer short",c:"exp"},
   {id:"INi49zkFmrM",t:"Explainer short",c:"exp"},
+  {id:"DgH_n-4BDLi",t:"Instagram reel",c:"short",ig:1},{id:"Df-EG-ShPG8",t:"Instagram reel",c:"short",ig:1},{id:"Df7fgRUyNGe",t:"Instagram reel",c:"short",ig:1},
   {id:"7TuPSZmzOqY",t:"Reel",c:"short"},{id:"WM5w5YWv5jA",t:"Reel",c:"short"},
   {id:"e3TQGlrSkCY",t:"Reel",c:"short"},{id:"ATLVCgPAqFM",t:"Reel",c:"short"},
   {id:"6UCzopp1q5M",t:"Reel",c:"short"},{id:"FkyK4tV-kO4",t:"Reel",c:"short"},
@@ -341,8 +335,9 @@ const fix=i=>{if(i.src.includes("maxresdefault"))i.src=i.src.replace("maxresdefa
 document.addEventListener("error",e=>{if(e.target.tagName==="IMG")fix(e.target)},true);
 document.addEventListener("load",e=>{const i=e.target;if(i.tagName==="IMG"&&i.naturalWidth&&i.naturalWidth<=120)fix(i)},true);
 /* work */
-const card=(v,n)=>{const w=v.c==="long";return `<button class="v rv" data-id="${esc(v.id)}" data-c="${v.c}" data-vert="${w?0:1}" aria-label="Play: ${esc(v.t)}">
-  <div class="th"><img src="${th(v.id,w)}" alt="${esc(v.t)}" loading="lazy"></div>
+const igth=id=>`https://www.instagram.com/p/${encodeURIComponent(id)}/media/?size=l`;
+const card=(v,n)=>{const w=v.c==="long";return `<button class="v rv${v.ig?" isig":""}" data-id="${esc(v.id)}" data-c="${v.c}" data-vert="${w?0:1}"${v.ig?' data-ig="1"':""} aria-label="Play: ${esc(v.t)}">
+  <div class="th"><img src="${v.ig?igth(v.id):th(v.id,w)}" alt="${esc(v.t)}" loading="lazy">${v.ig?'<span class="igb">Instagram</span>':""}</div>
   <div class="cap"><i>${String(n).padStart(2,"0")}</i><b>${esc(v.t)}</b><span>${TAG[v.c]}</span></div></button>`};
 const shorts=V.filter(v=>v.c!=="long"),longs=V.filter(v=>v.c==="long");
 $("#g-short").innerHTML=shorts.map((v,i)=>card(v,i+1)).join("");
@@ -354,11 +349,12 @@ void pick.map((id,i)=>`<button class="ft ft${i+1}" data-id="${esc(id)}" data-ver
 const modal=$("#modal"),frame=$("#frame");
 const openV=(id,vert)=>{frame.className="frame"+(vert?" vert":"");frame.innerHTML=`<iframe src="${embed(id,false)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;modal.classList.add("open");document.body.style.overflow="hidden"};
 const closeV=()=>{modal.classList.remove("open");document.body.style.overflow="";setTimeout(()=>frame.innerHTML="",350)};
-document.addEventListener("click",e=>{const el=e.target.closest(".v,.ft");if(el)openV(el.dataset.id,el.dataset.vert==="1")});
+const openIG=id=>{frame.className="frame vert";frame.innerHTML=`<iframe src="https://www.instagram.com/reel/${encodeURIComponent(id)}/embed" allowtransparency="true" scrolling="no" style="background:#fff"></iframe>`;modal.classList.add("open");document.body.style.overflow="hidden"};
+document.addEventListener("click",e=>{const el=e.target.closest(".v,.ft");if(!el)return;if(el.dataset.ig)openIG(el.dataset.id);else openV(el.dataset.id,el.dataset.vert==="1")});
 $("#x").onclick=closeV;modal.addEventListener("click",e=>{if(e.target===modal)closeV()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closeV()});
 /* hover autoplay */
-if(!touch)document.querySelectorAll(".v").forEach(v=>{let t;
+if(!touch)document.querySelectorAll(".v:not(.isig)").forEach(v=>{let t;
   v.addEventListener("mouseenter",()=>{t=setTimeout(()=>{const f=document.createElement("iframe");f.src=embed(v.dataset.id,true);f.allow="autoplay; encrypted-media";f.onload=()=>setTimeout(()=>v.classList.add("playing"),450);v.querySelector(".th").appendChild(f)},260)});
   v.addEventListener("mouseleave",()=>{clearTimeout(t);v.classList.remove("playing");v.querySelector("iframe")?.remove()});
 });
@@ -368,8 +364,6 @@ document.querySelectorAll("#filters button").forEach(b=>b.addEventListener("clic
   const f=b.dataset.f;
   document.querySelectorAll(".v").forEach(v=>{const show=f==="all"||v.dataset.c===f;v.classList.toggle("hide",!show);if(show){v.classList.remove("in");requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add("in")))}});
   $("#g-long").style.marginTop=f==="long"?"0":"";
-  const ig=document.querySelector(".igwrap");ig.style.display=(f==="all"||f==="ig")?"":"none";ig.style.marginTop=f==="ig"?"0":"";
-  ["#g-short","#g-long"].forEach(q=>document.querySelector(q).style.display=f==="ig"?"none":"");
 }));
 /* rate switch */
 const sw=$("#sw"),k=$("#k");
