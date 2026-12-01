@@ -199,6 +199,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#3fe27a,#1faa50);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 30px -8px rgba(31,170,80,.7);transition:transform .3s}
 .wa:hover{transform:scale(1.08)}
 .rate .pr span::after{content:" · negotiable";color:var(--cu2)}
+.igwrap{margin-top:80px}
+.ighead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.ighead h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.6vw,54px);line-height:1}
+.ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ig iframe{width:100%;height:640px;border:0;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+@media (max-width:900px){.ig{grid-template-columns:1fr;max-width:420px;margin:0 auto}}
+.nego{min-height:56px;padding:0 30px;font-size:16px;color:#1a0d04!important}
+.note{padding:24px 28px;border-radius:18px;background:var(--s1);box-shadow:0 0 0 1px var(--line2)}
+.note span{font-size:16px}
 </style>
 </head>
 <body>
@@ -229,9 +238,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <button data-f="exp">Explainers</button>
     <button data-f="short">Reels</button>
     <button data-f="long">Long-form</button>
+    <button data-f="ig">Instagram</button>
   </div>
   <div class="grid" id="g-short"></div>
   <div class="grid long" id="g-long"></div>
+  <div class="igwrap rv">
+    <div class="ighead"><h3>On <em>Instagram</em></h3><a class="btn o sm mag" href="https://www.instagram.com/framesbyniteshh/" target="_blank" rel="noopener"><span>@framesbyniteshh</span></a></div>
+    <div class="ig">
+      <iframe src="https://www.instagram.com/reel/DgH_n-4BDLi/embed" loading="lazy" allowtransparency="true" scrolling="no" title="Instagram reel 1"></iframe>
+      <iframe src="https://www.instagram.com/reel/Df-EG-ShPG8/embed" loading="lazy" allowtransparency="true" scrolling="no" title="Instagram reel 2"></iframe>
+      <iframe src="https://www.instagram.com/reel/Df7fgRUyNGe/embed" loading="lazy" allowtransparency="true" scrolling="no" title="Instagram reel 3"></iframe>
+    </div>
+  </div>
 </div></section>
 <section class="sec" id="ai" style="padding-top:40px"><div class="wrap">
   <div class="ai rv">
@@ -245,16 +263,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 <section class="sec" id="rates"><div class="wrap">
   <div class="head rv"><div><div class="eyebrow">Pricing</div><h2>Clear <em>rates</em></h2></div><p>Starting prices, always negotiable. Two revisions included on every video. 50% upfront, the rest on delivery.</p></div>
-  <div class="ratehead rv"><span style="color:var(--dim);font-size:14px">All prices are <b style="color:var(--cu2)">negotiable</b>. Tell me your budget on WhatsApp.</span>
+  <div class="ratehead rv"><span style="color:var(--dim);font-size:14px">Prices in INR. All prices are <b style="color:var(--cu2)">negotiable</b>. Tell me your budget on WhatsApp.</span>
     <div class="switch" id="sw"><span class="k" id="k"></span><button class="on" data-m="0">Per video</button><button data-m="1">Monthly</button></div>
   </div>
   <div class="rate rv"><span class="n">i.</span><h3><small>Reels</small>Talking-head reel</h3><p>Clean cuts, captions, zooms, b-roll, music and sound effects.</p>
-    <div class="pr"><b data-a="₹800–1,000" data-b="₹9,000">₹800–1,000</b><span data-a="per reel · $25–40" data-b="per month · 12 reels">per reel · $25–40</span></div></div>
+    <div class="pr"><b data-a="₹800–1,000" data-b="₹9,000">₹800–1,000</b><span data-a="per reel" data-b="per month · 12 reels">per reel</span></div></div>
   <div class="rate rv"><span class="n">ii.</span><h3><small>Signature</small>Explainer / motion reel</h3><p>Motion graphics, animated maps, kinetic type, archival footage and sound design. Up to 45 seconds.</p>
-    <div class="pr"><b data-a="₹2,000" data-b="₹18,000">₹2,000</b><span data-a="per reel · $70–120" data-b="per month · 12 reels at ₹1,500">per reel · $70–120</span></div></div>
+    <div class="pr"><b data-a="₹2,000" data-b="₹18,000">₹2,000</b><span data-a="per reel" data-b="per month · 12 reels at ₹1,500">per reel</span></div></div>
   <div class="rate rv"><span class="n">iii.</span><h3><small>YouTube</small>Long-form video</h3><p>8–15 minute explainer or documentary: story edit, graphics, colour and audio mix.</p>
-    <div class="pr"><b data-a="₹10k–25k" data-b="₹38,000">₹10k–25k</b><span data-a="per video · $250–500" data-b="per month · 2 long + 12 reels">per video · $250–500</span></div></div>
-  <div class="note rv"><span><em>First video 30% off</em> for new clients. Rates negotiable for bulk & monthly work.</span><a href="https://wa.me/919315841623?text=Hi%20Nitesh%2C%20I%20want%20to%20discuss%20pricing." target="_blank" rel="noopener" class="btn o sm mag"><span>Negotiate on WhatsApp</span></a></div>
+    <div class="pr"><b data-a="₹10k–25k" data-b="₹38,000">₹10k–25k</b><span data-a="per video" data-b="per month · 2 long + 12 reels">per video</span></div></div>
+  <div class="note rv"><span><em>First video 30% off</em> for new clients. Rates negotiable for bulk & monthly work.</span><a href="https://wa.me/919315841623?text=Hi%20Nitesh%2C%20I%20want%20to%20discuss%20pricing." target="_blank" rel="noopener" class="btn g mag nego"><svg viewBox="0 0 24 24" width="20" height="20" fill="#1a0d04" style="position:relative"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 12.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg><span>Negotiate on WhatsApp</span></a></div>
 </div></section>
 <section class="sec" style="padding-top:40px"><div class="wrap">
   <div class="head rv"><div><div class="eyebrow">Process</div><h2>How we <em>work</em></h2></div></div>
@@ -279,7 +297,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <h2>Have a video <em>in mind?</em></h2>
   <p>Send the script, footage or your channel link. I usually reply the same day.</p>
   <div class="row">
-    <a class="btn g mag" href="https://wa.me/919315841623?text=Hi%20Nitesh%2C%20I%20saw%20your%20portfolio%20and%20have%20a%20project." target="_blank" rel="noopener"><span>WhatsApp +91 93158 41623</span></a>
+    <a class="btn g mag" href="https://wa.me/919315841623?text=Hi%20Nitesh%2C%20I%20saw%20your%20portfolio%20and%20have%20a%20project." target="_blank" rel="noopener"><span>WhatsApp me</span></a>
     <button class="btn o mag" id="copy" type="button"><span>niteshedits2002@gmail.com</span></button>
   </div>
   <div class="soc">
@@ -288,7 +306,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <a href="https://www.linkedin.com/in/nitesh-kuamr-a08ba6203/" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </div></section>
-<footer><div class="wrap"><span>© <span id="yr"></span> Nitesh</span><span>WhatsApp: <a href="https://wa.me/919315841623" target="_blank" rel="noopener" style="color:var(--cu2)">+91 93158 41623</a> · Delhi, India</span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr"></span> Nitesh</span><span>Delhi, India</span></div></footer>
 <a class="wa" href="https://wa.me/919315841623?text=Hi%20Nitesh%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
 <div class="toast" id="toast">Email copied</div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video player">
@@ -350,6 +368,8 @@ document.querySelectorAll("#filters button").forEach(b=>b.addEventListener("clic
   const f=b.dataset.f;
   document.querySelectorAll(".v").forEach(v=>{const show=f==="all"||v.dataset.c===f;v.classList.toggle("hide",!show);if(show){v.classList.remove("in");requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add("in")))}});
   $("#g-long").style.marginTop=f==="long"?"0":"";
+  const ig=document.querySelector(".igwrap");ig.style.display=(f==="all"||f==="ig")?"":"none";ig.style.marginTop=f==="ig"?"0":"";
+  ["#g-short","#g-long"].forEach(q=>document.querySelector(q).style.display=f==="ig"?"none":"");
 }));
 /* rate switch */
 const sw=$("#sw"),k=$("#k");
