@@ -335,7 +335,7 @@ const fix=i=>{if(i.src.includes("maxresdefault"))i.src=i.src.replace("maxresdefa
 document.addEventListener("error",e=>{if(e.target.tagName==="IMG")fix(e.target)},true);
 document.addEventListener("load",e=>{const i=e.target;if(i.tagName==="IMG"&&i.naturalWidth&&i.naturalWidth<=120)fix(i)},true);
 /* work */
-const igth=id=>`https://www.instagram.com/p/${encodeURIComponent(id)}/media/?size=l`;
+const igth=id=>`ig-${encodeURIComponent(id)}.webp`;
 const card=(v,n)=>{const w=v.c==="long";return `<button class="v rv${v.ig?" isig":""}" data-id="${esc(v.id)}" data-c="${v.c}" data-vert="${w?0:1}"${v.ig?' data-ig="1"':""} aria-label="Play: ${esc(v.t)}">
   <div class="th"><img src="${v.ig?igth(v.id):th(v.id,w)}" alt="${esc(v.t)}" loading="lazy">${v.ig?'<span class="igb">Instagram</span>':""}</div>
   <div class="cap"><i>${String(n).padStart(2,"0")}</i><b>${esc(v.t)}</b><span>${TAG[v.c]}</span></div></button>`};
