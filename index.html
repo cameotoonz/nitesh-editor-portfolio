@@ -228,7 +228,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="row"><a href="#work" class="btn g mag"><span>See the work</span></a><a href="#contact" class="btn o mag"><span>Contact</span></a></div>
   </div>
   <div class="h-r in-h" style="animation-delay:.3s">
-    <div><b>18</b><span>videos on this page</span></div>
+    <div><b id="vcount">18</b><span>videos on this page</span></div>
     <div><b>48h</b><span>typical reel turnaround</span></div>
   </div>
   <div class="scroll"><i></i></div>
@@ -309,6 +309,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 {
 const V=[
+  {id:"1tNBYefZEd3A3Ai-q2BFm-f38_PfnMtNs",t:"Two Daggers",c:"exp",gd:1},
+  {id:"1t5ytNqq5mm3ugWge2lI-lZSJz9fvvM10",t:"Akhnoor (branded explainer)",c:"exp",gd:1},
+  {id:"11wUe4w5Stami5Bx2_JcfHfQ2Pl1Cf7Wi",t:"Explainer short",c:"exp",gd:1},
+  {id:"1YBMTCRHYXzxer9bufS5aA__1aDBcSdhG",t:"Netaji's escape",c:"exp",gd:1},
+  {id:"1O8u-GeLmf30Vo15wNQV4aMK9waE9yCjm",t:"Aizawl",c:"exp",gd:1},
+  {id:"1DSRvS4ODpdnaLndFF1kcD7niBKgj3Z9g",t:"Birth of the BJP",c:"exp",gd:1},
   {id:"PvstVw_SY-M",t:"Do India & Sri Lanka share a border?",c:"exp"},
   {id:"rU_739Bv_1c",t:"Pakistani PMs born in India",c:"exp"},
   {id:"NA0lDletGi0",t:"World's first hospital train",c:"exp"},
@@ -336,8 +342,10 @@ document.addEventListener("error",e=>{if(e.target.tagName==="IMG")fix(e.target)}
 document.addEventListener("load",e=>{const i=e.target;if(i.tagName==="IMG"&&i.naturalWidth&&i.naturalWidth<=120)fix(i)},true);
 /* work */
 const igth=id=>`ig-${encodeURIComponent(id)}.webp`;
-const card=(v,n)=>{const w=v.c==="long";return `<button class="v rv${v.ig?" isig":""}" data-id="${esc(v.id)}" data-c="${v.c}" data-vert="${w?0:1}"${v.ig?' data-ig="1"':""} aria-label="Play: ${esc(v.t)}">
-  <div class="th"><img src="${v.ig?igth(v.id):th(v.id,w)}" alt="${esc(v.t)}" loading="lazy">${v.ig?'<span class="igb">Instagram</span>':""}</div>
+const gdth=id=>`https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w640`;
+$("#vcount").textContent=V.length;
+const card=(v,n)=>{const w=v.c==="long";return `<button class="v rv${v.ig?" isig":""}${v.gd?" isgd":""}" data-id="${esc(v.id)}" data-c="${v.c}" data-vert="${w?0:1}"${v.ig?' data-ig="1"':""}${v.gd?' data-gd="1"':""} aria-label="Play: ${esc(v.t)}">
+  <div class="th"><img src="${v.ig?igth(v.id):v.gd?gdth(v.id):th(v.id,w)}" referrerpolicy="no-referrer" alt="${esc(v.t)}" loading="lazy">${v.ig?'<span class="igb">Instagram</span>':""}</div>
   <div class="cap"><i>${String(n).padStart(2,"0")}</i><b>${esc(v.t)}</b><span>${TAG[v.c]}</span></div></button>`};
 const shorts=V.filter(v=>v.c!=="long"),longs=V.filter(v=>v.c==="long");
 $("#g-short").innerHTML=shorts.map((v,i)=>card(v,i+1)).join("");
@@ -348,13 +356,14 @@ void pick.map((id,i)=>`<button class="ft ft${i+1}" data-id="${esc(id)}" data-ver
 /* modal */
 const modal=$("#modal"),frame=$("#frame");
 const openV=(id,vert)=>{frame.className="frame"+(vert?" vert":"");frame.innerHTML=`<iframe src="${embed(id,false)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;modal.classList.add("open");document.body.style.overflow="hidden"};
+const openGD=id=>{frame.className="frame vert";frame.innerHTML=`<iframe src="https://drive.google.com/file/d/${encodeURIComponent(id)}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;modal.classList.add("open");document.body.style.overflow="hidden"};
 const closeV=()=>{modal.classList.remove("open");document.body.style.overflow="";setTimeout(()=>frame.innerHTML="",350)};
 const openIG=id=>{frame.className="frame vert";frame.innerHTML=`<iframe src="https://www.instagram.com/reel/${encodeURIComponent(id)}/embed" allowtransparency="true" scrolling="no" style="background:#fff"></iframe>`;modal.classList.add("open");document.body.style.overflow="hidden"};
-document.addEventListener("click",e=>{const el=e.target.closest(".v,.ft");if(!el)return;if(el.dataset.ig)openIG(el.dataset.id);else openV(el.dataset.id,el.dataset.vert==="1")});
+document.addEventListener("click",e=>{const el=e.target.closest(".v,.ft");if(!el)return;if(el.dataset.ig)openIG(el.dataset.id);else if(el.dataset.gd)openGD(el.dataset.id);else openV(el.dataset.id,el.dataset.vert==="1")});
 $("#x").onclick=closeV;modal.addEventListener("click",e=>{if(e.target===modal)closeV()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closeV()});
 /* hover autoplay */
-if(!touch)document.querySelectorAll(".v:not(.isig)").forEach(v=>{let t;
+if(!touch)document.querySelectorAll(".v:not(.isig):not(.isgd)").forEach(v=>{let t;
   v.addEventListener("mouseenter",()=>{t=setTimeout(()=>{const f=document.createElement("iframe");f.src=embed(v.dataset.id,true);f.allow="autoplay; encrypted-media";f.onload=()=>setTimeout(()=>v.classList.add("playing"),450);v.querySelector(".th").appendChild(f)},260)});
   v.addEventListener("mouseleave",()=>{clearTimeout(t);v.classList.remove("playing");v.querySelector("iframe")?.remove()});
 });
